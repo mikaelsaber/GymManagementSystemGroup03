@@ -8,6 +8,17 @@ namespace GymManagementSystemGroup03.Configurations
     {
         public void Configure(EntityTypeBuilder<Plan> builder)
         {
+            builder.Property(x => x.Name)
+                   .HasMaxLength(100)
+                   .IsRequired();
+
+            builder.Property(x => x.Description)
+                   .HasMaxLength(500)
+                   .IsRequired();
+
+            builder.Property(x => x.Price)
+                   .HasPrecision(10, 2);
+
             builder.Property(x => x.CreatedAt).HasDefaultValueSql("GETDATE()");
             builder.ToTable(t =>
             {
